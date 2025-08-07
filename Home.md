@@ -48,21 +48,73 @@ builder(
 )
 ```
 
-#### Key Methods
+### Key Methods
 
-- `set_name(val)`: Set the output executable name.
-- `set_confirm(val)`: Toggle confirmation dialogs.
-- `set_console(val)`: Show/hide console window.
-- `set_icon(val)`: Set the path to the executable icon.
-- `set_hidden_import(name)`: Add a module for PyInstaller to include.
-- `set_onedir(val)`: Build as one-folder (`True`) or one-file (`False`).
-- `set_loglevel(args)`: Set the PyInstaller log level.
-- `set_clean(args)`: Clean build directory before building.
-- `set_extra_args(args)`: Add custom arguments to PyInstaller.
-- `set_data_folders(src, dest)`: Map data folders into the executable.
-- `set_collect_all(packagename)`: Collect all files from a package.
-- `get_full_command_list()`: Generate the full command list for PyInstaller.
+#### `set_name(val)`
+Set the name of the output executable.
 
+#### `set_confirm(val)`
+Enable or disable the confirmation step (`--noconfirm`).
+
+#### `set_console(val)`
+Enable or disable the console window (`--noconsole`).
+
+#### `set_icon(val)`
+Set the application icon file path (`.ico`).
+
+#### `set_hidden_import(name)`
+Add a hidden import module (`--hidden-import`).
+
+#### `get_hidden_Import() → list`
+Return a list of all hidden imports in PyInstaller format.
+
+#### `set_onedir(val)`
+Enable onedir mode (`--onedir`).
+
+#### `set_onefile(val)`
+Enable onefile mode (`--onefile`).
+
+#### `set_loglevel(args)`
+Set the PyInstaller log level (`--log-level`).
+
+#### `set_clean(args)`
+Enable or disable cleaning of PyInstaller cache (`--clean`).
+
+#### `set_extra_args(args)`
+Add a list of extra PyInstaller arguments.
+
+#### `set_data_folders(src, dest)`
+Add a data folder to be bundled (`--add-data=src:dest` or `--add-data=src;dest` on Windows).
+
+#### `get_data_folders() → list`
+Return formatted `--add-data` arguments.
+
+#### `get_logLevel() → list`
+Return the PyInstaller log level argument.
+
+#### `set_collect_all(packagename)`
+Include all data files from a specific package (`--collect-all`).
+
+#### `get_collect_all() → list`
+Return all `--collect-all` arguments.
+
+---
+
+### Build and Path Utilities
+
+#### `get_full_command_list() → list`
+Return the full PyInstaller command list as a list of strings.
+
+#### `get_executable_path() → str`
+Return the full path of the resulting executable file.
+
+#### `get_executable_data_folder() → Path`
+Return the `_internal` folder location when in `--onedir` mode.
+
+#### `build_executable() → bool`
+Execute PyInstaller with the built command. Returns `True` if successful.
+
+---
 #### Internal Methods
 
 - `get_data_folders()`: Build the data folder arguments (platform-aware separator).
